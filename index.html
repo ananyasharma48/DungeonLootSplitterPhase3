@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track dungeon loot and split its value evenly among party members.">
+  <title>Dungeon Loot Splitter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Dungeon Loot Splitter</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Party Setup</h2>
+
+      <label for="partySize">Number of Party Members:</label>
+      <input id="partySize" type="number" min="1" step="1" value="1" required
+             aria-describedby="partyMessage">
+      <p id="partyMessage" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>Add Loot</h2>
+
+      <!-- JavaScript shows validation messages directly below the form. -->
+      <form id="lootForm" novalidate>
+        <div class="field">
+          <label for="lootName">Loot Name:</label>
+          <input id="lootName" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="lootValue">Loot Value:</label>
+          <input id="lootValue" type="number" min="0" step="0.01" required>
+        </div>
+
+        <div class="field">
+          <label for="quantity">Quantity:</label>
+          <input id="quantity" type="number" min="1" step="1" value="1" required>
+        </div>
+
+        <button type="submit">Add Loot</button>
+      </form>
+
+      <p id="lootError" class="error" role="alert"></p>
+    </section>
+
+    <section>
+      <h2>Loot List</h2>
+
+      <p id="noLootMessage">No loot added</p>
+
+      <div id="tableContainer" class="table-container hidden">
+        <table aria-label="Current loot">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Value</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Remove</th>
+            </tr>
+          </thead>
+          <tbody id="lootRows"></tbody>
+        </table>
+      </div>
+
+      <p id="runningTotalRow" class="amount hidden">
+        Total Loot: $<span id="runningTotal"></span>
+      </p>
+    </section>
+
+    <section>
+      <h2>Split Loot</h2>
+
+      <button id="splitButton" type="button" disabled>Split Loot</button>
+      <button id="resetButton" class="reset-button" type="button">Reset All</button>
+
+      <div aria-live="polite" aria-atomic="true">
+        <div id="splitResults" class="hidden">
+          <p>Total Loot: $<span id="splitTotal"></span></p>
+          <p class="amount">
+            Loot Per Party Member: $<span id="memberShare"></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="logic-panel">
+      <h2>Logic Explanation</h2>
+
+      <p>
+        The loot array holds the party’s inventory. Each entry stores an item’s
+        name, the value of one copy, and its quantity. If the party finds three
+        gems worth $5 each, one row records all three and contributes $15 to
+        the total.
+      </p>
+
+      <p>
+        Adding or removing an item calls <code>updateUI()</code>. It reads the
+        array, adds up each item’s value times its quantity, and rebuilds the
+        table. Changing the party size calls the same function, so each
+        member’s share updates immediately.
+      </p>
+
+      <p>
+        The form checks each entry before adding it. An empty inventory hides
+        both totals and disables splitting. Once the party has loot, its
+        running total appears. Entering a whole party size of at least one
+        also shows the split and enables the Split Loot button.
+      </p>
+
+      <p>
+        The loot array and the last valid party size are the data the app uses
+        while the page is open. After a valid change, <code>saveState()</code>
+        uses <code>JSON.stringify()</code> to save both values together as
+        text in <code>localStorage</code>. If I clear the party-size field,
+        the split disappears while I type, but my last valid size stays saved.
+      </p>
+
+      <p>
+        When I reload the page, <code>restoreState()</code> uses
+        <code>JSON.parse()</code> to read the saved data. It checks each item,
+        keeps the valid ones, and restores the party-size field. Then
+        <code>updateUI()</code> can show the correct table and totals on its
+        first run. Reset All empties the inventory, returns the party size
+        to 1, and removes the saved data before updating the page. Keeping
+        storage separate from display lets the app redraw the table without
+        changing what is saved.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

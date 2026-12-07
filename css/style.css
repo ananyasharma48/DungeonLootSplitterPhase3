@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  background-color: #f4f1e8;
+  color: #262d28;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  margin-bottom: 1.5rem;
+  border-bottom: 3px double #796849;
+}
+
+h1,
+h2 {
+  color: #213f33;
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+h2 {
+  margin: 0 0 1rem;
+}
+
+/* On small screens, panels follow their order in the HTML. */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+section {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background-color: #fffdf7;
+  border: 1px solid #c5beac;
+  border-radius: 0.6rem;
+}
+
+/* The form stays vertical even when the page switches to two columns. */
+form,
+.field {
+  display: grid;
+}
+
+form {
+  gap: 1rem;
+}
+
+.field {
+  gap: 0.3rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #716f62;
+  border-radius: 0.3rem;
+  background-color: white;
+  color: #262d28;
+  font: inherit;
+}
+
+#partySize {
+  margin-top: 0.3rem;
+}
+
+button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background-color: #23533f;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button {
+  justify-self: start;
+}
+
+button:hover:enabled {
+  background-color: #173e2e;
+}
+
+button:disabled {
+  background-color: #dad8ce;
+  color: #504e47;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #966111;
+  outline-offset: 3px;
+}
+
+.error {
+  color: #932917;
+  font-weight: bold;
+}
+
+.error:empty,
+#partyMessage:empty {
+  margin: 0;
+}
+
+/* Keep table columns aligned and allow scrolling on very narrow screens. */
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6rem 0.3rem;
+  border-bottom: 1px solid #d2cbba;
+  text-align: left;
+}
+
+td:first-child {
+  overflow-wrap: anywhere;
+}
+
+.remove-button {
+  padding: 0.45rem 0.65rem;
+  background-color: #75452e;
+}
+
+.remove-button:hover:enabled {
+  background-color: #55311f;
+}
+
+/* An outlined button distinguishes resetting the inventory from splitting it. */
+.reset-button {
+  border: 2px solid #803b2b;
+  background-color: #fffdf7;
+  color: #803b2b;
+}
+
+.reset-button:hover:enabled {
+  background-color: #f5e7df;
+}
+
+.amount {
+  padding-top: 0.8rem;
+  border-top: 2px solid #ab9161;
+  font-weight: bold;
+}
+
+#splitResults p {
+  margin: 1.25rem 0 0;
+}
+
+.logic-panel p {
+  max-width: 78ch;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logic-panel {
+    grid-column: 1 / -1;
+  }
+}
